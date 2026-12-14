@@ -1,0 +1,66 @@
+def merge_sort(arr):
+    if len(arr)>1:
+        mid=len(arr)//2
+        left_half=arr[:mid]
+        right_half=arr[mid:]
+        merge_sort(left_half)
+        merge_sort(right_half)
+        i=j=k=0
+
+        while i<len(left_half) and j<len(right_half):
+            if left_half[i]['delivery_time']<=right_half[j]['delivery_time']:
+                arr[k]=left_half[i]
+                i+=1
+            else:
+                arr[k]=right_half[j]
+                j+=1
+            k+=1
+
+        # copying remaining elements
+        while i<len(left_half):          # <-- FIX 1: while, outside the main loop
+            arr[k]=left_half[i]
+            i+=1
+            k+=1
+        while j<len(right_half):         # <-- FIX 1
+            arr[k]=right_half[j]
+            j+=1
+            k+=1
+
+def display_orders(orders):              # <-- FIX 2: was arr
+    if not orders:
+        print("no order to display")
+        return
+    print("\n displaying orders")
+    for i,order in enumerate(orders,1):
+        print(f"{i}.order id:{order['id']},delivery_time:{order['delivery_time']}")
+
+def main():
+    orders=[]
+    while True:
+        print("delivery menu")
+        print("1.add order ")
+        print("2.sort")
+        print("3.display")
+        print("4.exit")
+        choice=input("enter choice: ").strip()
+        if choice=='1':
+            order_id=input("enter order id: ").strip()
+            try:
+                delivery_time=int(input("enter delivery time: "))
+                orders.append({'id':order_id,'delivery_time':delivery_time})
+                print("added successfully")
+            except ValueError:           # <-- FIX 3: removed ()
+                print("enter valid delivery time")
+        elif choice=='2':
+            merge_sort(orders)
+            print("orders sorted")       # <-- ADDED: confirms sorting
+        elif choice=='3':
+            display_orders(orders)
+        elif choice=='4':
+            print("exiting program")
+            break                        # <-- FIX 4: actually exits
+        else:
+            print("enter valid choice")
+
+if __name__=="__main__":
+    main()

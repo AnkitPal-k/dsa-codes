@@ -1,0 +1,41 @@
+def naive_string(text, pattern):
+    n = len(text)
+    m = len(pattern)
+    positions = []
+    if m == 0:
+        print("empty pattern")
+        return list(range(n + 1))
+    if m > n:
+        return []
+    for i in range(n - m + 1):
+        match = True
+        for j in range(m):
+            if text[i + j] != pattern[j]:
+                match = False
+                break
+        if match:               # <-- FIX 1: moved out of the inner (j) loop
+            positions.append(i)
+
+    return positions            # <-- FIX 2: moved out of the outer (i) loop
+
+
+def main():
+    print("naive string matching algo")                  # <-- FIX 5: typo
+    text = input("enter text: ")
+    pattern = input("enter pattern: ")                   # <-- FIX 5: added ": "
+    result = naive_string(text, pattern)
+
+    if result:
+        print(f"pattern found at indices: {result}")
+        for idx in result:
+            # <-- FIX 4: added the missing closing ' in the output
+            start = idx
+            end = idx + len(pattern)
+            word = text[start:end]        # cut out that piece of the text
+            print(f"- text[{start}:{end}] = '{word}'")
+    else:
+        print("\npattern not found")                     # <-- FIX 3: "\p" changed to "\n"
+
+
+if __name__ == "__main__":
+    main()
